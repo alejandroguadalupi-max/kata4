@@ -22,10 +22,10 @@ public class HttpJson {
     public static BookData bookDataFrom(Context context) {
         try {
             BookData data = GSON.fromJson(context.body(), BookData.class);
-            if (data == null) throw new BadRequestException("The request body is empty");
+            if (data == null) throw new BadRequestException("El cuerpo de la petición está vacío");
             return data;
         } catch (JsonParseException e) {
-            throw new BadRequestException("The request body is not valid JSON");
+            throw new BadRequestException("El cuerpo de la petición no es un JSON válido");
         }
     }
 
@@ -34,7 +34,7 @@ public class HttpJson {
         try {
             return Integer.parseInt(id);
         } catch (NumberFormatException e) {
-            throw new BadRequestException("The book id must be a whole number: " + id);
+            throw new BadRequestException("El id del libro debe ser un número entero: " + id);
         }
     }
 }

@@ -15,7 +15,7 @@ class BookDataTest {
     void title_is_required() {
         InvalidBookException e = assertThrows(InvalidBookException.class,
                 () -> new BookData(" ", "Frank Herbert", 1965).validated());
-        assertEquals("The title is required", e.getMessage());
+        assertEquals("El título es obligatorio", e.getMessage());
     }
 
     @Test
@@ -31,6 +31,8 @@ class BookDataTest {
     @Test
     void year_must_be_in_range() {
         assertThrows(InvalidBookException.class, () -> new BookData("Dune", "Frank Herbert", 1200).validated());
-        assertThrows(InvalidBookException.class, () -> new BookData("Dune", "Frank Herbert", 3000).validated());
+        InvalidBookException e = assertThrows(InvalidBookException.class,
+                () -> new BookData("Dune", "Frank Herbert", 3000).validated());
+        assertTrue(e.getMessage().endsWith("(se recibió 3000)"));
     }
 }
