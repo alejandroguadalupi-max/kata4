@@ -76,7 +76,7 @@ class BookServiceTest {
     void id_that_is_not_a_number_gives_400() throws Exception {
         HttpResponse<String> response = send("GET", "/books/abc", null);
         assertEquals(400, response.statusCode());
-        assertEquals("{\"error\":\"The book id must be a whole number: abc\"}", response.body());
+        assertEquals("{\"error\":\"El id del libro debe ser un número entero: abc\"}", response.body());
     }
 
     @Test
@@ -103,7 +103,7 @@ class BookServiceTest {
     void post_with_broken_json_gives_400() throws Exception {
         HttpResponse<String> response = send("POST", "/books", "{\"title\": ");
         assertEquals(400, response.statusCode());
-        assertEquals("{\"error\":\"The request body is not valid JSON\"}", response.body());
+        assertEquals("{\"error\":\"El cuerpo de la petición no es un JSON válido\"}", response.body());
     }
 
     @Test
