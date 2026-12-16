@@ -16,9 +16,10 @@ public class InMemoryBookRepository implements BookRepository {
 
     public static InMemoryBookRepository withSampleBooks() {
         InMemoryBookRepository repository = new InMemoryBookRepository();
-        repository.add(new BookData("Cien años de soledad", "Gabriel García Márquez", 1967));
-        repository.add(new BookData("El Quijote", "Miguel de Cervantes", 1605));
-        repository.add(new BookData("La sombra del viento", "Carlos Ruiz Zafón", 2001));
+        repository.add(new BookData("Fortunata y Jacinta", "Benito Pérez Galdós", 1887));
+        repository.add(new BookData("La Regenta", "Leopoldo Alas", 1884));
+        repository.add(new BookData("Nada", "Carmen Laforet", 1945));
+        repository.add(new BookData("Marianela", "Benito Pérez Galdós", 1878));
         return repository;
     }
 

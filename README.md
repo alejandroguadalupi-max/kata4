@@ -28,13 +28,14 @@ mvn -q exec:java     # arranca el servicio en http://localhost:8081
 
 Para usar otro puerto: `mvn -q exec:java "-Dexec.args=9000"`. También se puede arrancar con el ▶ de `Main` en IntelliJ. Se para con el botón ■ o con `Ctrl+C`.
 
-Los libros se guardan en memoria. Cada vez que se arranca, el servicio empieza con estos tres:
+Los libros se guardan en memoria. Cada vez que se arranca, el servicio empieza con estos cuatro:
 
 | id | title | author | year |
 |---|---|---|---|
-| 1 | Cien años de soledad | Gabriel García Márquez | 1967 |
-| 2 | El Quijote | Miguel de Cervantes | 1605 |
-| 3 | La sombra del viento | Carlos Ruiz Zafón | 2001 |
+| 1 | Fortunata y Jacinta | Benito Pérez Galdós | 1887 |
+| 2 | La Regenta | Leopoldo Alas | 1884 |
+| 3 | Nada | Carmen Laforet | 1945 |
+| 4 | Marianela | Benito Pérez Galdós | 1878 |
 
 ## Estructura
 
@@ -82,7 +83,7 @@ Puerto por defecto: **8081**.
 
 | Método | Ruta | Entrada | Éxito | Errores |
 |---|---|---|---|---|
-| `GET` | `/books` | query opcional `author` (busca por parte del nombre, sin distinguir mayúsculas) | **200** + lista | — |
+| `GET` | `/books` | query opcional `author` (busca por parte del nombre, sin distinguir mayúsculas; las tildes sí cuentan) | **200** + lista | — |
 | `GET` | `/books/{id}` | `id` en la ruta | **200** + libro | **400** id no numérico · **404** no existe |
 | `POST` | `/books` | cuerpo JSON `{"title", "author", "year"}` | **201** + libro creado y cabecera `Location` | **400** datos inválidos o JSON mal formado |
 | `PUT` | `/books/{id}` | `id` en la ruta + cuerpo JSON como en el POST | **200** + libro reemplazado | **400** · **404** no existe |
@@ -104,44 +105,44 @@ curl.exe -i http://localhost:8081/books
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-[{"id":1,"title":"Cien años de soledad","author":"Gabriel García Márquez","year":1967},{"id":2,"title":"El Quijote","author":"Miguel de Cervantes","year":1605},{"id":3,"title":"La sombra del viento","author":"Carlos Ruiz Zafón","year":2001}]
+[{"id":1,"title":"Fortunata y Jacinta","author":"Benito Pérez Galdós","year":1887},{"id":2,"title":"La Regenta","author":"Leopoldo Alas","year":1884},{"id":3,"title":"Nada","author":"Carmen Laforet","year":1945},{"id":4,"title":"Marianela","author":"Benito Pérez Galdós","year":1878}]
 ```
 
 **Filtrar por autor**
 ```powershell
-curl.exe "http://localhost:8081/books?author=cervantes"
+curl.exe "http://localhost:8081/books?author=benito"
 ```
 ```
-[{"id":2,"title":"El Quijote","author":"Miguel de Cervantes","year":1605}]
+[{"id":1,"title":"Fortunata y Jacinta","author":"Benito Pérez Galdós","year":1887},{"id":4,"title":"Marianela","author":"Benito Pérez Galdós","year":1878}]
 ```
 
 **Consultar uno**
 ```powershell
-curl.exe -i http://localhost:8081/books/2
+curl.exe -i http://localhost:8081/books/3
 ```
 ```
 HTTP/1.1 200 OK
-{"id":2,"title":"El Quijote","author":"Miguel de Cervantes","year":1605}
+{"id":3,"title":"Nada","author":"Carmen Laforet","year":1945}
 ```
 
-**Crear** (`examples/new-book.json`: `{"title": "Hyperion", "author": "Dan Simmons", "year": 1989}`)
+**Crear** (`examples/new-book.json`: `{"title": "Tirano Banderas", "author": "Ramón del Valle-Inclán", "year": 1926}`)
 ```powershell
 curl.exe -i -X POST http://localhost:8081/books -H "Content-Type: application/json" --data "@examples/new-book.json"
 ```
 ```
 HTTP/1.1 201 Created
-Location: /books/4
-{"id":4,"title":"Hyperion","author":"Dan Simmons","year":1989}
+Location: /books/5
+{"id":5,"title":"Tirano Banderas","author":"Ramón del Valle-Inclán","year":1926}
 ```
-Después, `curl.exe http://localhost:8081/books/4` devuelve ese mismo libro: el cambio se ha guardado.
+Después, `curl.exe http://localhost:8081/books/5` devuelve ese mismo libro: el cambio se ha guardado.
 
-**Reemplazar** (`examples/replace-book.json` añade el segundo apellido de Cervantes)
+**Reemplazar** (`examples/replace-book.json` añade el seudónimo «Clarín» al autor de *La Regenta*)
 ```powershell
 curl.exe -i -X PUT http://localhost:8081/books/2 -H "Content-Type: application/json" --data "@examples/replace-book.json"
 ```
 ```
 HTTP/1.1 200 OK
-{"id":2,"title":"El Quijote","author":"Miguel de Cervantes Saavedra","year":1605}
+{"id":2,"title":"La Regenta","author":"Leopoldo Alas \"Clarín\"","year":1884}
 ```
 
 ### Peticiones inválidas
@@ -175,6 +176,7 @@ He arrancado el servicio y he lanzado todas las peticiones de la sección de eje
 | Rep | Fecha | Tiempo | Qué hice |
 |---|---|---|---|
 | 1 | 16/12/2026 | ~5 min | Servicio completo: dominio, 4 casos de uso, repositorio en memoria, 4 rutas y errores 400/404 |
+| 2 | 16/12/2026 | ~5 min | **Cambio de datos de ejemplo:** cuatro libros nuevos, dos de Galdós para que el filtro por autor devuelva varios. Adapté los cuerpos de `examples/` y volví a probar todas las peticiones |
 
 ## Vídeo
 
