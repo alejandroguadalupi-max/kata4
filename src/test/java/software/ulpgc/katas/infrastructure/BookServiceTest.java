@@ -69,7 +69,7 @@ class BookServiceTest {
     void missing_book_gives_404() throws Exception {
         HttpResponse<String> response = send("GET", "/books/99", null);
         assertEquals(404, response.statusCode());
-        assertEquals("{\"error\":\"There is no book with id 99\"}", response.body());
+        assertEquals("{\"error\":\"No existe ningún libro con id 99\"}", response.body());
     }
 
     @Test
@@ -95,7 +95,7 @@ class BookServiceTest {
     void post_with_invalid_data_gives_400_with_the_reason() throws Exception {
         HttpResponse<String> response = send("POST", "/books", "{\"title\":\"\",\"author\":\"Dan Simmons\",\"year\":1989}");
         assertEquals(400, response.statusCode());
-        assertEquals("{\"error\":\"The title is required\"}", response.body());
+        assertEquals("{\"error\":\"El título es obligatorio\"}", response.body());
         assertEquals(2, send("GET", "/books", null).body().split("\"id\"").length - 1);
     }
 
