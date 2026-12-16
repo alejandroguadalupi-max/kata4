@@ -91,7 +91,8 @@ Puerto por defecto: **8081**.
 Reglas de validación del cuerpo:
 
 - `title` y `author` son obligatorios y no pueden estar vacíos. Se les quitan los espacios de los extremos.
-- `year` es obligatorio y tiene que estar entre 1450 y el año actual.
+- `year` es obligatorio y tiene que estar entre 1450 y el año actual. Si no, el mensaje dice qué valor llegó, por ejemplo `El año debe estar entre 1450 y 2026 (se recibió 3000)`.
+- Los mensajes de error están en español.
 
 ## Ejemplos
 
@@ -149,11 +150,11 @@ HTTP/1.1 200 OK
 
 | Petición | Respuesta |
 |---|---|
-| `curl.exe -i http://localhost:8081/books/99` | **404** `{"error":"There is no book with id 99"}` |
-| `curl.exe -i http://localhost:8081/books/abc` | **400** `{"error":"The book id must be a whole number: abc"}` |
-| `curl.exe -i -X POST http://localhost:8081/books -H "Content-Type: application/json" --data "@examples/invalid-book.json"` (título vacío) | **400** `{"error":"The title is required"}` |
-| `curl.exe -i -X POST http://localhost:8081/books --data "@examples/broken.json"` (JSON cortado) | **400** `{"error":"The request body is not valid JSON"}` |
-| `curl.exe -i -X PUT http://localhost:8081/books/99 -H "Content-Type: application/json" --data "@examples/replace-book.json"` | **404** `{"error":"There is no book with id 99"}` |
+| `curl.exe -i http://localhost:8081/books/99` | **404** `{"error":"No existe ningún libro con id 99"}` |
+| `curl.exe -i http://localhost:8081/books/abc` | **400** `{"error":"El id del libro debe ser un número entero: abc"}` |
+| `curl.exe -i -X POST http://localhost:8081/books -H "Content-Type: application/json" --data "@examples/invalid-book.json"` (título vacío) | **400** `{"error":"El título es obligatorio"}` |
+| `curl.exe -i -X POST http://localhost:8081/books --data "@examples/broken.json"` (JSON cortado) | **400** `{"error":"El cuerpo de la petición no es un JSON válido"}` |
+| `curl.exe -i -X PUT http://localhost:8081/books/99 -H "Content-Type: application/json" --data "@examples/replace-book.json"` | **404** `{"error":"No existe ningún libro con id 99"}` |
 
 ## Verificación
 
@@ -177,6 +178,9 @@ He arrancado el servicio y he lanzado todas las peticiones de la sección de eje
 |---|---|---|---|
 | 1 | 16/12/2026 | ~5 min | Servicio completo: dominio, 4 casos de uso, repositorio en memoria, 4 rutas y errores 400/404 |
 | 2 | 16/12/2026 | ~5 min | **Cambio de datos de ejemplo:** cuatro libros nuevos, dos de Galdós para que el filtro por autor devuelva varios. Adapté los cuerpos de `examples/` y volví a probar todas las peticiones |
+| 3 | 16/12/2026 | ~5 min | **Cambio de mensajes de validación:** pasé todos los mensajes de error a español, y el del año ahora dice qué valor llegó. Actualicé los tests que comprobaban esos textos |
+
+En las tres repeticiones mantuve el mismo dominio, las mismas cuatro operaciones y la misma separación entre dominio, casos de uso y adaptadores. La primera fue la que más trabajo tuvo, porque tuve que montar las rutas de Javalin y los errores. En las otras dos solo cambiaron los datos y los mensajes, y gracias a los tests pude comprobar enseguida que no se rompía nada.
 
 ## Vídeo
 
